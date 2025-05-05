@@ -39,3 +39,5 @@ dkmsuninstall:
 	-dkms uninstall $(MODNAME)/$(MODVER)
 	-dkms remove $(MODNAME)/$(MODVER) --all
 	rm -rf $(MDIR)
+
+.PHONY: all clean dkmsinstall dkmsuninstall
