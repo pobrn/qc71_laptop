@@ -193,9 +193,13 @@ int qc71_fan_set_mode(uint8_t mode)
 			goto out;
 
 		err = qc71_fan_set_pwm(0, oldpwm);
-		if (err < 0)
-			(void) ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
+		if (err < 0) {
 			/* try to restore automatic fan control */
+			int restore_err = ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
+
+			if (restore_err < 0)
+				pr_warn("failed to restore automatic fan control: %d\n", restore_err);
+		}
 
 		break;
 	case 2:
