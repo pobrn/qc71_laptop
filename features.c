@@ -35,6 +35,14 @@ static const struct dmi_system_id qc71_dmi_table[] __initconst = {
 			{ }
 		}
 	},
+	{
+		/* Avell G1555 MUV / A62 MUV (Tongfang GK5CP), chassis vendor is "Standard" */
+		.matches = {
+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Avell High Performance"),
+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Avell G1555 MUV / A62 MUV"),
+			{ }
+		}
+	},
 	{ }
 };
 

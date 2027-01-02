@@ -11,6 +11,7 @@ This a Linux kernel platform driver for Intel Whitebook LAPQC71X systems (XMG Fu
 # Compatibility
 It has only been tested on an XMG Fusion 15 device (BIOS 0062 up to 0120) and with the `5.4`, and `5.8`-`5.13` kernel series.
 Some functions have been confirmed to work on the Tongfang GK7C chassis (XMG Neo 17, PCS Recoil III, Walmart OP17) (see [#6][issue6]).
+The fan readings, manual fan control (`pwm1_enable`, `pwm1`, `pwm2`) and the return to automatic control have been confirmed on the Avell G1555 MUV / A62 MUV (Tongfang GK5CP, BIOS N.1.02, kernel 7.0). Its BIOS does not report the battery charge limit, Fn lock or the extra fan features.
 
 
 # Dependencies
